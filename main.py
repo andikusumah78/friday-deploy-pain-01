@@ -7,14 +7,17 @@ Pure standard library, deterministic, no network access.
 import os
 
 LINE = (
-    "Friday 4:58 p.m. deploy: by 5:01 my weekend was a war room, "
-    "my dinner was cold, and 'quick fix' had its own Jira epic."
+    "I deployed Friday 4:58 p.m. like a hero; by 5:01 I was the incident, "
+    "the postmortem, and the reason we now deploy on Tuesdays."
 )
 
 
 def main() -> None:
+    # Exactly one clean line: no padding, line breaks, or control chars.
     assert 1 <= len(LINE) <= 140, len(LINE)
-    assert "\n" not in LINE
+    assert LINE == LINE.strip(), "line must not have leading/trailing space"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be single-line"
+    assert LINE.isprintable(), "line must contain only printable characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
